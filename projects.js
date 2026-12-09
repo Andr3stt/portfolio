@@ -13,7 +13,7 @@ const SITE = {
   /** Link de demo ao vivo — preencha quando tiver */
   clickdeskDemo: "",
   /** Imagem de capa do ClickDesk — troque por screenshot (png/jpg) */
-  clickdeskImage: "assets/clickdesk-preview.svg",
+  clickdeskImage: "assets/clickdesk-dashboard.jpg",
   featuredId: "clickdesk"
 };
 
