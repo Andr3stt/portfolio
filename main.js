@@ -237,4 +237,6 @@ if (!prefersReducedMotion) {
 
 renderFeatured();
 setupLinksAndMeta();
-render();
+if (list && !list.hidden) {
+  render();
+}
