@@ -486,6 +486,76 @@ h2 {
   border: 1px solid rgba(77, 163, 255, 0.28);
 }
 
+.spotlight-clickdesk {
+  --cd: #f28a1a;
+  --cd-deep: #e06f00;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(242, 138, 26, 0.18) 0%, rgba(8, 18, 40, 0.88) 42%, rgba(8, 18, 40, 0.92) 100%);
+  border-color: rgba(242, 138, 26, 0.45);
+  box-shadow: 0 10px 36px rgba(242, 138, 26, 0.12);
+}
+
+.spotlight-clickdesk::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(#ffb45a, var(--cd), var(--cd-deep));
+}
+
+.spotlight-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.spotlight-brand img {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f4efe6;
+  border: 2px solid rgba(242, 138, 26, 0.55);
+}
+
+.spotlight-clickdesk .spotlight-label { color: var(--cd); }
+.spotlight-clickdesk .spotlight-scope { color: #ffb45a; }
+.spotlight-clickdesk .stack-chip {
+  background: rgba(242, 138, 26, 0.22);
+  color: #ffe4c4;
+}
+
+.btn-clickdesk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  background: linear-gradient(145deg, #ff9e3d, var(--cd-deep));
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-clickdesk:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(242, 138, 26, 0.45);
+}
+
+.chip-clickdesk {
+  border-color: rgba(242, 138, 26, 0.45);
+}
+
+.chip-clickdesk:hover {
+  border-color: var(--cd);
+  background: rgba(242, 138, 26, 0.16);
+  color: #fff;
+}
+
 .spotlight-visual {
   background: #0a1628;
   border-radius: 12px;

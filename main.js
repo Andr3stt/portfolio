@@ -80,13 +80,16 @@ function renderFeatured() {
 
   featuredRoot.hidden = false;
   featuredRoot.innerHTML = `
-    <article class="spotlight" aria-labelledby="spotlight-title">
+    <article class="spotlight spotlight-clickdesk" aria-labelledby="spotlight-title">
       <div class="spotlight-visual">
         <img src="${escapeHtml(SITE.clickdeskImage)}" alt="Tela de login do ClickDesk" width="1280" height="800" decoding="async">
       </div>
       <div class="spotlight-body">
         <p class="spotlight-label">Projeto em destaque</p>
-        <h3 id="spotlight-title">${escapeHtml(project.title)}</h3>
+        <div class="spotlight-brand">
+          <img src="assets/clickdesk-logo.jpeg" alt="" width="40" height="40">
+          <h3 id="spotlight-title">${escapeHtml(project.title)}</h3>
+        </div>
         <p class="spotlight-kicker">${escapeHtml(project.kicker)}</p>
         <p class="spotlight-scope">${escapeHtml(project.scope)}</p>
         <ul class="spotlight-highlights">
@@ -94,9 +97,9 @@ function renderFeatured() {
         </ul>
         <div class="stack-chips">${stackChips(project.stack, 6)}</div>
         <div class="row spotlight-actions">
-          <a class="btn btn-glow" href="${escapeHtml(repo.href)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(repo.label)}</a>
+          <a class="btn btn-clickdesk" href="${escapeHtml(repo.href)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(repo.label)}</a>
           ${demo || ""}
-          <a class="chip-link" href="#projetos">Ver abas</a>
+          <a class="chip-link chip-clickdesk" href="#projetos">Ver abas</a>
         </div>
       </div>
     </article>
