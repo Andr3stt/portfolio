@@ -82,7 +82,7 @@ function renderFeatured() {
   featuredRoot.innerHTML = `
     <article class="spotlight" aria-labelledby="spotlight-title">
       <div class="spotlight-visual">
-        <img src="${escapeHtml(SITE.clickdeskImage)}" alt="Tela do ClickDesk: dashboard de chamados" width="960" height="540" decoding="async">
+        <img src="${escapeHtml(SITE.clickdeskImage)}" alt="Tela de login do ClickDesk" width="1280" height="800" decoding="async">
       </div>
       <div class="spotlight-body">
         <p class="spotlight-label">Projeto em destaque</p>
