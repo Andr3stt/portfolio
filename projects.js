@@ -1,6 +1,8 @@
 /**
- * Dados do portfólio. Para incluir um projeto novo, copie um objeto
- * e ajuste os campos. status aceita: "concluido", "academico", "andamento".
+ * Dados do portfólio.
+ * tab: "atual" | "proximos" | "estudos"
+ * Para um projeto novo, copie um objeto real (não placeholder),
+ * preencha os campos e mude placeholder para false.
  */
 const SITE = {
   /** URL pública após o deploy (para Open Graph). Ex.: https://seu-usuario.github.io/portfolio */
@@ -42,7 +44,60 @@ const PROJECTS = [
     links: [
       { label: "Repositório", href: "https://github.com/Andr3stt/ClickDesk" }
     ],
-    meta: "UNIP · ADS · São José dos Campos"
+    meta: "UNIP · ADS · São José dos Campos",
+    tab: "atual",
+    placeholder: false
+  },
+  {
+    id: "slot-proximo-1",
+    title: "Próximo produto",
+    kicker: "Espaço reservado",
+    year: "Em breve",
+    role: "A definir",
+    status: ["andamento"],
+    scope: "Aberto para o próximo sistema",
+    summary: "Ainda não definido. Quando houver um produto novo, este card vira o projeto.",
+    highlights: [],
+    points: [],
+    stack: [],
+    links: [],
+    meta: "",
+    tab: "proximos",
+    placeholder: true
+  },
+  {
+    id: "slot-proximo-2",
+    title: "Outra frente",
+    kicker: "Espaço reservado",
+    year: "Em breve",
+    role: "A definir",
+    status: ["andamento"],
+    scope: "Aberto para web, API ou mobile",
+    summary: "Vaga livre. Use para um segundo projeto quando ele existir de verdade.",
+    highlights: [],
+    points: [],
+    stack: [],
+    links: [],
+    meta: "",
+    tab: "proximos",
+    placeholder: true
+  },
+  {
+    id: "slot-estudo-1",
+    title: "Estudo ou exercício",
+    kicker: "Espaço reservado",
+    year: "Em breve",
+    role: "A definir",
+    status: ["academico"],
+    scope: "Aberto para PIM, curso ou prática",
+    summary: "Reservado para um estudo acadêmico ou exercício com código próprio.",
+    highlights: [],
+    points: [],
+    stack: [],
+    links: [],
+    meta: "",
+    tab: "estudos",
+    placeholder: true
   }
 ];
 

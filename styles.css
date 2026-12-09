@@ -404,14 +404,16 @@ h2 {
 
 .tech-item:hover span { color: #fff; }
 
-.filters {
+.filters,
+.project-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 0.5rem;
+  margin: 1rem 0 0.5rem;
 }
 
-.filters button {
+.filters button,
+.project-tabs button {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
   padding: 0.45rem 0.85rem;
@@ -424,17 +426,40 @@ h2 {
   transition: all 0.25s;
 }
 
-.filters button:hover {
+.filters button:hover,
+.project-tabs button:hover {
   color: var(--ink);
   border-color: rgba(77, 163, 255, 0.4);
   transform: translateY(-1px);
 }
 
-.filters button[aria-pressed="true"] {
+.filters button[aria-pressed="true"],
+.project-tabs button[aria-selected="true"] {
   color: #fff;
   background: linear-gradient(145deg, rgba(77, 163, 255, 0.35), rgba(11, 92, 173, 0.5));
   border-color: var(--blue);
   box-shadow: 0 4px 16px var(--glow);
+}
+
+.project-slot {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.02);
+  min-height: 8.5rem;
+}
+
+.project-slot:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(77, 163, 255, 0.35);
+}
+
+.slot-mark {
+  margin: 0 0 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
 }
 
 .subsection-title {
@@ -756,6 +781,7 @@ h2 {
 nav a:focus-visible,
 .chip-link:focus-visible,
 .filters button:focus-visible,
+.project-tabs button:focus-visible,
 .text-btn:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;

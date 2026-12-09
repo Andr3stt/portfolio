@@ -4,13 +4,19 @@ const STATUS_LABEL = {
   andamento: "Em andamento"
 };
 
-const filters = document.querySelectorAll("[data-filter]");
+const TAB_HINT = {
+  atual: "O que está em evolução agora.",
+  proximos: "Vagas abertas. Quando houver um produto novo, ele entra aqui.",
+  estudos: "Reservado para PIM, curso ou exercício com código próprio."
+};
+
+const tabs = document.querySelectorAll("[data-tab]");
 const list = document.getElementById("project-list");
 const empty = document.getElementById("empty-state");
-const count = document.getElementById("project-count");
+const hint = document.getElementById("tab-hint");
 const featuredRoot = document.getElementById("featured-spotlight");
 
-let activeFilter = "todos";
+let activeTab = "atual";
 let openId = null;
 
 function escapeHtml(text) {
@@ -90,19 +96,82 @@ function renderFeatured() {
         <div class="row spotlight-actions">
           <a class="btn btn-glow" href="${escapeHtml(repo.href)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(repo.label)}</a>
           ${demo || ""}
-          <a class="chip-link" href="#case-${escapeHtml(project.id)}">Ver na lista</a>
+          <a class="chip-link" href="#projetos">Ver abas</a>
         </div>
       </div>
     </article>
   `;
 }
 
-function render() {
-  const visible = PROJECTS.filter(
-    (project) => activeFilter === "todos" || project.status.includes(activeFilter)
-  );
+function placeholderCard(project, index) {
+  return `
+    <article class="project project-slot" data-id="${project.id}" id="case-${project.id}" style="--stagger: ${index * 0.06}s">
+      <p class="slot-mark">Em aberto</p>
+      <div class="project-head">
+        <h3>${escapeHtml(project.title)}</h3>
+        <div class="card-tags"><span class="tag">Reservado</span></div>
+      </div>
+      <p class="project-kicker">${escapeHtml(project.kicker)}</p>
+      <p class="project-summary">${escapeHtml(project.summary)}</p>
+    </article>
+  `;
+}
 
-  count.textContent = visible.length === 1 ? "1 projeto" : `${visible.length} projetos`;
+function projectCard(project, index) {
+  const open = project.id === openId;
+  const repo = project.links && project.links[0];
+  const highlights = project.highlights || [];
+  return `
+    <article class="project${open ? " is-open" : ""}${project.id === SITE.featuredId ? " project-featured-card" : ""}" data-id="${project.id}" id="case-${project.id}" style="--stagger: ${index * 0.06}s">
+      <div class="project-head">
+        <h3>${escapeHtml(project.title)}</h3>
+        <div class="card-tags">${statusTags(project)}</div>
+      </div>
+      <p class="project-kicker">${escapeHtml(project.year)} · ${escapeHtml(project.role)}</p>
+      ${project.scope ? `<p class="project-scope">${escapeHtml(project.scope)}</p>` : ""}
+      <p class="project-summary">${escapeHtml(shortSummary(project.summary))}</p>
+      ${
+        highlights.length
+          ? `<ul class="project-highlights" aria-label="Destaques">${highlightsList(highlights)}</ul>`
+          : ""
+      }
+      ${project.stack && project.stack.length ? `<div class="stack-chips">${stackChips(project.stack)}</div>` : ""}
+      ${
+        project.points && project.points.length
+          ? `<div class="project-details-wrap" id="panel-${project.id}" aria-hidden="${open ? "false" : "true"}">
+            <div class="project-details-inner">
+              <div class="project-details">
+                <ul>
+                  ${project.points.slice(0, 3).map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
+                </ul>
+                ${project.meta ? `<p class="meta">${escapeHtml(project.meta)}</p>` : ""}
+              </div>
+            </div>
+          </div>`
+          : ""
+      }
+      <div class="project-links">
+        ${
+          project.points && project.points.length
+            ? `<button class="text-btn case-toggle" type="button" aria-expanded="${open}" aria-controls="panel-${project.id}">
+              ${open ? "▲ Menos" : "▼ Detalhes"}
+            </button>`
+            : ""
+        }
+        ${
+          repo
+            ? `<a href="${escapeHtml(repo.href)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(repo.label)}</a>`
+            : ""
+        }
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const visible = PROJECTS.filter((project) => (project.tab || "atual") === activeTab);
+
+  if (hint) hint.textContent = TAB_HINT[activeTab] || "";
 
   if (openId && !visible.some((project) => project.id === openId)) {
     openId = null;
@@ -110,47 +179,13 @@ function render() {
 
   list.classList.add("is-refreshing");
   list.innerHTML = visible
-    .map((project, index) => {
-      const open = project.id === openId;
-      const repo = project.links[0];
-      const highlights = project.highlights || [];
-      return `
-        <article class="project${open ? " is-open" : ""}${project.id === SITE.featuredId ? " project-featured-card" : ""}" data-id="${project.id}" id="case-${project.id}" style="--stagger: ${index * 0.06}s">
-          <div class="project-head">
-            <h3>${escapeHtml(project.title)}</h3>
-            <div class="card-tags">${statusTags(project)}</div>
-          </div>
-          <p class="project-kicker">${escapeHtml(project.year)} · ${escapeHtml(project.role)}</p>
-          ${project.scope ? `<p class="project-scope">${escapeHtml(project.scope)}</p>` : ""}
-          <p class="project-summary">${escapeHtml(shortSummary(project.summary))}</p>
-          ${
-            highlights.length
-              ? `<ul class="project-highlights" aria-label="Destaques">${highlightsList(highlights)}</ul>`
-              : ""
-          }
-          <div class="stack-chips">${stackChips(project.stack)}</div>
-          <div class="project-details-wrap" id="panel-${project.id}" aria-hidden="${open ? "false" : "true"}">
-            <div class="project-details-inner">
-              <div class="project-details">
-                <ul>
-                  ${project.points.slice(0, 3).map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
-                </ul>
-                <p class="meta">${escapeHtml(project.meta)}</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-links">
-            <button class="text-btn case-toggle" type="button" aria-expanded="${open}" aria-controls="panel-${project.id}">
-              ${open ? "▲ Menos" : "▼ Detalhes"}
-            </button>
-            <a href="${escapeHtml(repo.href)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(repo.label)}</a>
-          </div>
-        </article>
-      `;
-    })
+    .map((project, index) =>
+      project.placeholder ? placeholderCard(project, index) : projectCard(project, index)
+    )
     .join("");
 
   empty.hidden = visible.length > 0;
+  list.setAttribute("aria-labelledby", `tab-${activeTab}`);
   requestAnimationFrame(() => list.classList.remove("is-refreshing"));
 }
 
@@ -185,30 +220,32 @@ function setupLinksAndMeta() {
   }
 }
 
-list.addEventListener("click", (event) => {
-  const button = event.target.closest(".case-toggle");
-  if (!button) return;
+if (list) {
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".case-toggle");
+    if (!button) return;
 
-  const article = button.closest(".project");
-  if (!article) return;
+    const article = button.closest(".project");
+    if (!article) return;
 
-  const willOpen = !article.classList.contains("is-open");
+    const willOpen = !article.classList.contains("is-open");
 
-  if (willOpen) {
-    list.querySelectorAll(".project.is-open").forEach((item) => {
-      if (item !== article) setProjectOpen(item, false);
-    });
-  }
+    if (willOpen) {
+      list.querySelectorAll(".project.is-open").forEach((item) => {
+        if (item !== article) setProjectOpen(item, false);
+      });
+    }
 
-  setProjectOpen(article, willOpen);
-  openId = willOpen ? article.dataset.id : null;
-});
+    setProjectOpen(article, willOpen);
+    openId = willOpen ? article.dataset.id : null;
+  });
+}
 
-filters.forEach((button) => {
+tabs.forEach((button) => {
   button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    filters.forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
+    activeTab = button.dataset.tab;
+    tabs.forEach((item) => {
+      item.setAttribute("aria-selected", String(item === button));
     });
     openId = null;
     render();
@@ -237,6 +274,4 @@ if (!prefersReducedMotion) {
 
 renderFeatured();
 setupLinksAndMeta();
-if (list && !list.hidden) {
-  render();
-}
+render();
