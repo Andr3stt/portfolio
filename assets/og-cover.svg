@@ -12,6 +12,6 @@
   <circle cx="1100" cy="90" r="2" fill="#fff" opacity="0.6"/>
   <text x="80" y="280" fill="#4da3ff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="0.15em">PORTFÓLIO</text>
   <text x="80" y="360" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="800">André Barbosa</text>
-  <text x="80" y="420" fill="#9db8d4" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500">Product Owner · ClickDesk · UNIP</text>
+  <text x="80" y="420" fill="#9db8d4" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500">Desenvolvedor · ClickDesk · UNIP</text>
   <rect x="80" y="480" width="120" height="6" rx="3" fill="#4da3ff"/>
 </svg>
