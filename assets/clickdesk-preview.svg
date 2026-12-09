@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="cdTitle">
+  <title id="cdTitle">Prévia do ClickDesk  substitua por screenshot quando tiver o link</title>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#152a4d"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="12" fill="url(#panel)"/>
+  <rect x="16" y="16" width="608" height="36" rx="6" fill="#1e3a66"/>
+  <circle cx="36" cy="34" r="6" fill="#4da3ff"/>
+  <rect x="56" y="28" width="100" height="12" rx="4" fill="#2a5080"/>
+  <rect x="16" y="68" width="140" height="316" rx="8" fill="#122240"/>
+  <rect x="32" y="88" width="90" height="10" rx="3" fill="#4da3ff" opacity="0.9"/>
+  <rect x="32" y="108" width="70" height="8" rx="3" fill="#3d5a80"/>
+  <rect x="32" y="128" width="80" height="8" rx="3" fill="#3d5a80"/>
+  <rect x="168" y="68" width="456" height="316" rx="8" fill="#0f1f38"/>
+  <rect x="188" y="92" width="200" height="14" rx="4" fill="#e8f2ff"/>
+  <rect x="188" y="120" width="120" height="10" rx="3" fill="#6b8fb8"/>
+  <rect x="188" y="160" width="416" height="48" rx="6" fill="#1a3358"/>
+  <rect x="188" y="220" width="416" height="48" rx="6" fill="#1a3358"/>
+  <rect x="188" y="280" width="416" height="48" rx="6" fill="#1a3358" opacity="0.7"/>
+  <rect x="200" y="176" width="80" height="16" rx="4" fill="#4da3ff"/>
+  <text x="320" y="378" text-anchor="middle" fill="#6b8fb8" font-family="Segoe UI, sans-serif" font-size="13">Troque por screenshot em SITE.clickdeskImage</text>
+</svg>

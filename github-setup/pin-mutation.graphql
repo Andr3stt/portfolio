@@ -1,0 +1,5 @@
+mutation($ownerId: ID!, $ids: [PinnedItemInput!]!) {
+  replacePinnedItems(input: { ownerId: $ownerId, pinnedItems: $ids }) {
+    clientMutationId
+  }
+}

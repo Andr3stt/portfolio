@@ -1,0 +1,20 @@
+query {
+  viewer {
+    id
+  }
+  cd: repository(owner: "Andr3stt", name: "ClickDesk") {
+    id
+  }
+  cli: repository(owner: "Andr3stt", name: "CLI-Books-Finder") {
+    id
+  }
+  cod: repository(owner: "Andr3stt", name: "Projeto-de-Codificador") {
+    id
+  }
+  api: repository(owner: "Andr3stt", name: "API-for-forum") {
+    id
+  }
+  prof: repository(owner: "Andr3stt", name: "Andr3stt") {
+    id
+  }
+}
